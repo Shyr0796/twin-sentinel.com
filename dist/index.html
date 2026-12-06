@@ -3,228 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="灵境未然 Twin Sentinel——融合数字孪生、人工智能与移动机器人，构建面向室内场景的主动安全系统。">
-  <meta name="theme-color" content="#ffffff">
-  <title>Twin Sentinel · 灵境未然</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230d1726'/%3E%3Cpath d='M14 20h36M24 20v28M40 20v28' stroke='%2369bdf7' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M18 44c8-8 20-8 28 0' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <style>
-    :root { --ink:#0d1726; --muted:#647184; --line:#e8edf2; --blue:#1488d6; --max:1200px; }
-    * { box-sizing: border-box; }
-    html { background: #fff; }
-    body { margin:0; min-height:100vh; color:var(--ink); background:#fff; font-family:Inter,"SF Pro Display","PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-size:16px; line-height:1.65; }
-    .page { width:min(var(--max),calc(100% - 48px)); margin:0 auto; }
-    header { height:88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
-    .brand { display:flex; align-items:center; color:inherit; text-decoration:none; }
-    .brand-logo { display:block; width:auto; height:58px; }
-    .actions { display:flex; align-items:center; gap:18px; }
-    .nav-link { color:var(--muted); font-size:.84rem; text-decoration:none; transition:color .2s ease; }
-    .nav-link:hover,.nav-link:focus-visible { color:var(--blue); outline:none; }
-    .language { min-width:46px; padding:7px 11px; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:#fff; font:inherit; font-size:.78rem; font-weight:650; cursor:pointer; transition:border-color .2s ease,color .2s ease; }
-    .language:hover,.language:focus-visible { color:var(--blue); border-color:#bcd9ec; outline:none; }
-    main { min-height:calc(100vh - 150px); display:grid; grid-template-columns:.86fr 1.14fr; gap:clamp(30px,6vw,90px); align-items:center; padding:58px 0 64px; }
-    .copy { position:relative; z-index:2; }
-    .eyebrow { margin:0 0 18px; color:var(--blue); font-size:.76rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
-    h1 { margin:0; font-size:clamp(3.1rem,6.2vw,5.9rem); line-height:.94; letter-spacing:-.065em; }
-    h1 span { display:block; color:var(--blue); }
-    .description { margin:22px 0 0; color:#354255; font-size:clamp(1.05rem,1.65vw,1.24rem); line-height:1.8; }
-    .intro-contact { display:inline-flex; align-items:center; gap:10px; margin-top:24px; color:var(--ink); font-size:.88rem; font-weight:650; text-decoration:none; }
-    .intro-contact span:first-child { color:var(--muted); font-size:.76rem; font-weight:600; letter-spacing:.08em; }
-    .intro-contact:hover,.intro-contact:focus-visible { color:var(--blue); outline:none; }
-    .visual { margin:0; position:relative; }
-    .visual img { display:block; width:100%; height:auto; object-fit:contain; }
-    .news,.products { padding:52px 0 64px; border-top:1px solid var(--line); }
-    .section-heading { display:grid; grid-template-columns:.65fr 1.35fr; gap:clamp(28px,6vw,90px); align-items:end; margin-bottom:22px; }
-    .section-heading .eyebrow { margin:0 0 10px; }
-    .section-heading h2 { margin:0; font-size:clamp(1.85rem,3vw,2.8rem); line-height:1.08; letter-spacing:-.04em; }
-    .section-heading p { max-width:660px; margin:0; color:var(--muted); font-size:1rem; }
-    .news-card { display:grid; grid-template-columns:minmax(240px,320px) minmax(0,1fr); min-height:260px; overflow:hidden; border:1px solid var(--line); border-radius:22px; background:#f8fafc; box-shadow:0 16px 44px rgba(13,23,38,.07); }
-    .news-cover { height:280px; background:#edf2f7; border-right:1px solid var(--line); }
-    .news-cover img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
-    .news-copy { display:flex; flex-direction:column; justify-content:center; padding:26px 36px; }
-    .news-meta { margin:0 0 10px; color:var(--blue); font-size:.75rem; font-weight:700; letter-spacing:.1em; }
-    .news-copy h3 { margin:0 0 14px; font-size:clamp(1.55rem,2.35vw,2.25rem); line-height:1.2; letter-spacing:-.03em; }
-    .news-copy p { margin:0; color:#475569; font-size:.94rem; line-height:1.65; }
-    .news-copy p + p { margin-top:8px; }
-    .product-card { display:grid; grid-template-columns:minmax(150px,.42fr) minmax(0,1.58fr); gap:clamp(26px,5vw,72px); align-items:center; min-height:220px; padding:clamp(28px,4vw,48px); border:1px solid var(--line); border-radius:22px; background:#f8fafc; }
-    .product-status { display:flex; align-items:center; justify-content:center; min-height:116px; border:1px solid #d8e6ef; border-radius:18px; color:var(--blue); background:#fff; font-size:.85rem; font-weight:750; letter-spacing:.16em; }
-    .product-copy .eyebrow { margin-bottom:10px; }
-    .product-copy h3 { margin:0 0 12px; font-size:clamp(1.55rem,2.35vw,2.25rem); line-height:1.2; letter-spacing:-.03em; }
-    .product-copy p:last-child { max-width:680px; margin:0; color:#475569; font-size:.94rem; line-height:1.7; }
-    footer { min-height:62px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--line); color:#8a95a3; font-size:.75rem; }
-    @media (prefers-reduced-motion:no-preference) {
-      .visual img { animation:float 6s ease-in-out infinite; }
-      @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
-    }
-    @media (max-width:780px) {
-      .page { width:min(100% - 28px,var(--max)); }
-      header { height:74px; }
-      .brand-logo { height:48px; }
-      .nav-link { display:none; }
-      .actions { gap:10px; }
-      main { min-height:auto; grid-template-columns:1fr; gap:24px; padding:46px 0 54px; }
-      .visual { order:-1; width:min(90%,520px); margin:0 auto; }
-      h1 { font-size:clamp(3rem,16vw,5rem); }
-      .news,.products { padding:50px 0 58px; }
-      .section-heading { grid-template-columns:1fr; gap:16px; }
-      .news-card { grid-template-columns:1fr; border-radius:18px; }
-      .news-cover { height:240px; min-height:0; border-right:0; border-bottom:1px solid var(--line); }
-      .news-copy { padding:26px 24px 30px; }
-      .product-card { grid-template-columns:1fr; gap:22px; border-radius:18px; }
-      .product-status { min-height:76px; }
-      footer { flex-direction:column; align-items:flex-start; justify-content:center; padding:18px 0; }
-    }
-  </style>
+  <meta name="description" content="灵境未然聚焦室内安全场景，融合数字孪生、人工智能与移动机器人，构建从实时感知、风险研判到现场响应的主动安全系统。">
+  <meta name="theme-color" content="#faf8f3">
+  <title>灵境未然 · Twin Sentinel</title>
+  <link rel="icon" href="twinsentinel-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
-<body>
-  <div class="page">
-    <header>
-      <a class="brand" href="#" aria-label="Twin Sentinel 首页"><img class="brand-logo" src="twinsentinel-logo.svg" alt="Twin Sentinel · 灵境未然"></a>
-      <nav class="actions" aria-label="主要导航"><a class="nav-link" id="intro-link" href="#intro">介绍</a><a class="nav-link" id="news-link" href="#news">团队动态</a><a class="nav-link" id="products-link" href="#products">产品发布</a><button class="language" id="language" type="button" aria-label="Switch to English">EN</button></nav>
-    </header>
-    <main id="intro">
-      <section class="copy" aria-labelledby="title">
-        <p class="eyebrow" id="eyebrow">数字孪生 · 人工智能 · 机器人</p>
-        <h1 id="title">Twin <span>Sentinel</span></h1>
-        <p class="description" id="description">灵境未然聚焦室内安全场景，融合数字孪生、人工智能与移动机器人，构建从实时感知、风险研判到现场响应的主动安全系统。</p>
-        <a class="intro-contact" href="mailto:shyr0796@gmail.com"><span id="contact-label">联系邮箱</span><span>shyr0796@gmail.com</span></a>
-      </section>
-      <figure class="visual"><img src="twin-sentinel-scene.png" alt="室内建筑、数字孪生模型与智能巡检机器人的概念场景"></figure>
-    </main>
-    <section class="news" id="news" aria-labelledby="news-heading">
-      <div class="section-heading">
-        <div><p class="eyebrow" id="news-eyebrow">团队动态</p><h2 id="news-heading">项目新闻</h2></div>
-        <p id="news-intro">记录灵境未然团队的研讨、研发与项目进展。</p>
+<body data-title-key="homeTitle" data-description-key="description">
+  <header class="site-header">
+    <div class="page header-inner">
+      <a class="brand" href="./" data-i18n-label="homeLabel" aria-label="Twin Sentinel 首页">
+        <img src="twinsentinel-logo.svg" width="144" height="56" alt="Twin Sentinel · 灵境未然">
+      </a>
+      <nav class="site-nav" data-i18n-label="navLabel" aria-label="主要导航">
+        <a href="#intro" data-i18n="introLink">介绍</a>
+        <a href="research/" data-i18n="newsLink">研究与动态</a>
+        <a href="#products" data-i18n="productsLink">产品</a>
+      </nav>
+      <button class="language" id="language" type="button" data-i18n="button"
+              data-i18n-label="label" aria-label="Switch to English">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page hero" id="intro" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="label" data-i18n="heroLabel">数字孪生 · 人工智能 · 机器人</p>
+        <h1 id="title"><span data-i18n="heroTitle1">提早发现</span> <em data-i18n="heroTitle2">室内风险</em></h1>
+        <p class="lead" data-i18n="description">灵境未然聚焦室内安全场景，融合数字孪生、人工智能与移动机器人，构建从实时感知、风险研判到现场响应的主动安全系统。</p>
+        <a class="primary-link" href="research/"><span data-i18n="readUpdates">浏览研究与动态</span><span aria-hidden="true">→</span></a>
       </div>
-      <article class="news-card">
-        <div class="news-cover"><img src="first-project-workshop-cover.jpg" alt="室内智慧消防机器人与数字孪生智能管控系统商业计划书封面"></div>
-        <div class="news-copy">
-          <p class="news-meta" id="news-meta">2026 年 9 月 16 日 · 团队动态</p>
-          <h3 id="news-title">灵境未然团队举行首次项目研讨会</h3>
-          <p id="news-body-1">9 月 16 日下午，灵境未然团队举行了首次项目研讨会。宋春作了专题报告，向团队成员介绍项目的核心内容与总体构想。</p>
-          <p id="news-body-2">与会成员围绕项目方案、技术路线与下一阶段工作展开了交流讨论，为后续协同推进项目奠定了基础。</p>
+      <figure>
+        <div class="hero-image">
+          <img src="twin-sentinel-scene.png" width="1254" height="1254" data-i18n-alt="alt"
+               alt="室内建筑、数字孪生模型与智能巡检机器人的概念场景">
+        </div>
+        <figcaption data-i18n="heroCaption">室内巡检与数字孪生概念图</figcaption>
+      </figure>
+    </section>
+
+    <section class="page section" id="news" aria-labelledby="news-heading">
+      <div class="section-heading">
+        <h2 id="news-heading" data-i18n="latest">近期动态</h2>
+        <a class="text-link" href="research/"><span data-i18n="allUpdates">查看全部</span><span aria-hidden="true">→</span></a>
+      </div>
+      <article class="story">
+        <div class="story-image">
+          <img src="first-project-workshop-cover.jpg" width="1272" height="1800" loading="lazy"
+               data-i18n-alt="newsCaption" alt="《室内智慧消防机器人与数字孪生智能管控系统》商业计划书封面">
+        </div>
+        <div class="story-copy">
+          <p class="metadata"><span data-i18n="newsType">团队动态</span><time datetime="2026-09-16" data-i18n="newsDate">2026 年 9 月 16 日</time></p>
+          <h3><a href="articles/first-project-workshop/" data-i18n="newsTitle">灵境未然团队举行首次项目研讨会</a></h3>
+          <p class="story-summary" data-i18n="newsBody1">9 月 16 日下午，灵境未然团队举行了首次项目研讨会。宋春作了专题报告，向团队成员介绍项目的核心内容与总体构想。</p>
         </div>
       </article>
     </section>
-    <section class="products" id="products" aria-labelledby="products-heading">
-      <div class="section-heading">
-        <div><p class="eyebrow" id="products-eyebrow">产品发布</p><h2 id="products-heading">产品与系统</h2></div>
-        <p id="products-intro">展示灵境未然的产品研发成果与正式发布信息。</p>
-      </div>
-      <article class="product-card">
-        <div class="product-status" id="product-status">研发中</div>
-        <div class="product-copy">
-          <p class="eyebrow" id="product-kicker">首款产品</p>
-          <h3 id="product-title">Twin Sentinel 室内智慧消防机器人系统</h3>
-          <p id="product-description">面向室内复杂场景，融合移动机器人、环境感知与数字孪生技术。目前处于研发与验证阶段，更多信息将在阶段验证完成后发布。</p>
+
+    <section class="product-band" id="products" aria-labelledby="products-heading">
+      <div class="page product">
+        <h2 id="products-heading" data-i18n="productsHeading">产品与系统</h2>
+        <div>
+          <p class="label" data-i18n="productStatus">研发中</p>
+          <h3 data-i18n="productTitle">Twin Sentinel 室内智慧消防机器人系统</h3>
+          <p class="product-description" data-i18n="productDescription">面向室内复杂场景，融合移动机器人、环境感知与数字孪生技术。目前处于研发与验证阶段，更多信息将在阶段验证完成后发布。</p>
         </div>
-      </article>
+      </div>
     </section>
-    <footer><span>© 2026 Twin Sentinel · 灵境未然</span><span>Guangzhou · China</span></footer>
-  </div>
-  <script>
-    const language = document.querySelector("#language");
-    const eyebrow = document.querySelector("#eyebrow");
-    const description = document.querySelector("#description");
-    const visual = document.querySelector(".visual img");
-    const introLink = document.querySelector("#intro-link");
-    const newsLink = document.querySelector("#news-link");
-    const productsLink = document.querySelector("#products-link");
-    const contactLabel = document.querySelector("#contact-label");
-    const newsEyebrow = document.querySelector("#news-eyebrow");
-    const newsHeading = document.querySelector("#news-heading");
-    const newsIntro = document.querySelector("#news-intro");
-    const newsMeta = document.querySelector("#news-meta");
-    const newsTitle = document.querySelector("#news-title");
-    const newsBody1 = document.querySelector("#news-body-1");
-    const newsBody2 = document.querySelector("#news-body-2");
-    const productsEyebrow = document.querySelector("#products-eyebrow");
-    const productsHeading = document.querySelector("#products-heading");
-    const productsIntro = document.querySelector("#products-intro");
-    const productStatus = document.querySelector("#product-status");
-    const productKicker = document.querySelector("#product-kicker");
-    const productTitle = document.querySelector("#product-title");
-    const productDescription = document.querySelector("#product-description");
-    let locale = "zh";
-    const copy = {
-      zh: {
-        eyebrow: "数字孪生 · 人工智能 · 机器人",
-        description: "灵境未然聚焦室内安全场景，融合数字孪生、人工智能与移动机器人，构建从实时感知、风险研判到现场响应的主动安全系统。",
-        button: "EN",
-        label: "Switch to English",
-        alt: "室内建筑、数字孪生模型与智能巡检机器人的概念场景",
-        introLink: "介绍",
-        newsLink: "团队动态",
-        productsLink: "产品发布",
-        contactLabel: "联系邮箱",
-        newsEyebrow: "团队动态",
-        newsHeading: "项目新闻",
-        newsIntro: "记录灵境未然团队的研讨、研发与项目进展。",
-        newsMeta: "2026 年 9 月 16 日 · 团队动态",
-        newsTitle: "灵境未然团队举行首次项目研讨会",
-        newsBody1: "9 月 16 日下午，灵境未然团队举行了首次项目研讨会。宋春作了专题报告，向团队成员介绍项目的核心内容与总体构想。",
-        newsBody2: "与会成员围绕项目方案、技术路线与下一阶段工作展开了交流讨论，为后续协同推进项目奠定了基础。",
-        productsEyebrow: "产品发布",
-        productsHeading: "产品与系统",
-        productsIntro: "展示灵境未然的产品研发成果与正式发布信息。",
-        productStatus: "研发中",
-        productKicker: "首款产品",
-        productTitle: "Twin Sentinel 室内智慧消防机器人系统",
-        productDescription: "面向室内复杂场景，融合移动机器人、环境感知与数字孪生技术。目前处于研发与验证阶段，更多信息将在阶段验证完成后发布。"
-      },
-      en: {
-        eyebrow: "Digital Twin · AI · Robotics",
-        description: "Twin Sentinel integrates digital twins, AI and mobile robotics to build proactive indoor safety systems—from real-time sensing and risk assessment to on-site response.",
-        button: "中文",
-        label: "切换至中文",
-        alt: "Concept scene of an indoor building, its digital twin and an autonomous inspection robot",
-        introLink: "About",
-        newsLink: "Updates",
-        productsLink: "Products",
-        contactLabel: "Email",
-        newsEyebrow: "Team Update",
-        newsHeading: "Project News",
-        newsIntro: "Updates from the Twin Sentinel team, from project discussions to research and development.",
-        newsMeta: "September 16, 2026 · Team Update",
-        newsTitle: "Twin Sentinel Holds Its First Project Workshop",
-        newsBody1: "On the afternoon of September 16, the Twin Sentinel team held its first project workshop. Chun Song delivered a presentation introducing the project's core content and overall concept to the team.",
-        newsBody2: "Team members discussed the project plan, technical roadmap and next-stage priorities, laying the groundwork for coordinated progress.",
-        productsEyebrow: "Product Release",
-        productsHeading: "Products & Systems",
-        productsIntro: "Product development milestones and official releases from Twin Sentinel.",
-        productStatus: "IN DEVELOPMENT",
-        productKicker: "FIRST PRODUCT",
-        productTitle: "Twin Sentinel Indoor Smart Firefighting Robot System",
-        productDescription: "Designed for complex indoor environments, the system integrates mobile robotics, environmental sensing and digital-twin technology. It is currently in development and validation, with further information to follow after milestone testing."
-      }
-    };
-    language.addEventListener("click", () => {
-      locale = locale === "zh" ? "en" : "zh";
-      const next = copy[locale];
-      document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
-      eyebrow.textContent = next.eyebrow;
-      description.textContent = next.description;
-      language.textContent = next.button;
-      language.setAttribute("aria-label", next.label);
-      visual.alt = next.alt;
-      introLink.textContent = next.introLink;
-      newsLink.textContent = next.newsLink;
-      productsLink.textContent = next.productsLink;
-      contactLabel.textContent = next.contactLabel;
-      newsEyebrow.textContent = next.newsEyebrow;
-      newsHeading.textContent = next.newsHeading;
-      newsIntro.textContent = next.newsIntro;
-      newsMeta.textContent = next.newsMeta;
-      newsTitle.textContent = next.newsTitle;
-      newsBody1.textContent = next.newsBody1;
-      newsBody2.textContent = next.newsBody2;
-      productsEyebrow.textContent = next.productsEyebrow;
-      productsHeading.textContent = next.productsHeading;
-      productsIntro.textContent = next.productsIntro;
-      productStatus.textContent = next.productStatus;
-      productKicker.textContent = next.productKicker;
-      productTitle.textContent = next.productTitle;
-      productDescription.textContent = next.productDescription;
-    });
-  </script>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page footer-inner">
+      <p>© 2026 Twin Sentinel · 灵境未然</p>
+      <p data-i18n="location">中国广州</p>
+      <a href="mailto:shyr0796@gmail.com" data-i18n="footerContact">联系团队</a>
+    </div>
+  </footer>
 </body>
 </html>
